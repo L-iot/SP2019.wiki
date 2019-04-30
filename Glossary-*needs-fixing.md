@@ -1,71 +1,78 @@
 
 
-The HOME LOCATION REGISTER HLR  is the reference database for subscriber data. The HLR has all the details like  customer ID, customer's Number, billing details and for prepaid plans with  INTELLIGENT NETWORK IN it has the details of the current charge of the prepaid account.
+Home Location Register (HLR)
+ 
+The main database of permanent subscriber information for a mobile network. 
+The HLR is an integral component of code division multiple access (CDMA), time division multiple access (TDMA), and Global System for Mobile communications (GSM) networks.
+ 
+Integrated Services Digital Network User Part (ISUP)
+ 
+The functional part of the Signaling System No. 7 (SS7) protocol, (i.e., the part that specifies the interexchange signaling procedures for the setup and tear down of trunk calls be
+tween networks).
+ 
+Intelligent Network (IN) 
+A telephone network architecture that separates service logic from switching equipment, allowing new services to be
+ added without redesigning switches to support those new services. 
 
-Various identification numbers and addresses are stored, as well as authentication parameters. This information is entered into the database by the network provider when a new subscriber is added to the system. The HLR in telecom database contains the master database of all the subscribers to a GSM PLMN.
+Signaling data links are grouped into link sets. All links in a link set must connect to a single point code. Up to 16 links can be assigned to a single link set. 
 
-The data it contains is remotely accessed by all the MOBILE SWITCHING CENTERS (MSCs) and the VISITOR LOCATION REGISTER. VLRs in the network and, although the network may contain more than one HLR, there is only one database record per subscriber – each HLR is therefore handling a portion of the total subscriber database.
+M2PA 
+Allows communication between SS7 systems over IP rather than T-1 or E-1 TDMlinks. An M2PA link may be used in place of an MTP2 link, removing the need for dedicated and expensive SS7 hardware.
+ 
+M3UA 
+SIGTRAN M3UA signaling gateways run the lower levels of the SS7 stack (MTP3 and MTP2), and application servers the higher levels (ISUP, SCCP).
+ 
+M3UA is used for carrying MTP3 traffic between the signaling gateway and application post. It allows reliable,resilient and flexible system architectures to be developed while offering interoperability between vendors.
+ 
+Message Transfer Part (MTP) 
+Provides physical, data link, and network layer functions. MTP transports information from the upper layers (including the user parts and SS7 applications) across the SS7 network and includes the network management 
+procedures to reconfigure message routing in response to network failures. Refers to level 1 through 3 in the 
+SS7 protocol stack (MTP1-MTP3). 
+Mobile Application Part (MAP) 
+SS7 standards that address the registration of roamers and the inter system hand-off procedure in wireless mobile telephony.
+ 
+Mobile Switching Center (MSC) 
+A mobile switching center is responsible for connecting calls together by switching the digital voice data packets 
+from one network path to another — a process usually called 'call routing'. MSCs also provide additional information 
+to support mobile service subscribers, including user registration, authentication, and location updating.
 
-The subscriber data may be accessed by either the IMSI or the MSISDN number. The data can also be accessed by an MSC or a VLR in a different PLMN, to allow inter-system and inter-country roaming.
-
-The Basic Parameters stored in the HLR in telecom are listed below:
-
-    Subscriber ID (IMSI and MSISDN)
-    Current Subscriber VLR (Current Location)
-    Supplementary Services Subscriber to (Caller Tone, Missed Call Alert, Any Other Services etc.)
-    Subscriber Status (Registered or Deregistered)
-    Authentication Key and AUC Functionality
-    Mobile Subscriber Roaming Number
-
-Visitor Location Register (VLR)
-
-The VLR contains a copy of most of the data stored at the HLR. It is, however, temporary data which exists for only as long as the subscriber is “active” in the particular area covered by the VLR.
-
-The VLR database will therefore contain some duplicate data as well as more precise data relevant to the subscriber remaining within the VLR coverage (here coverage means status of customer of last lac location area code updation )
-
-The VLR provides a local database for the subscribers wherever they are physically located within a PLMN, this may or may not be the “home” system. This function eliminates the need for excessive and time-consuming references to the “home” HLR database.
-
-The additional data stored in the VLR in telecom is listed below:
-
-    Location Area Identity (LAI).
-    Temporary Mobile Subscriber Identity (TMSI).
-    Mobile Station Roaming Number (MSRN).
-    Mobile status (busy/free/no answer etc.).
-
-Location Area Identity in Both VLR and HLR in TELECOM
-
-Cells within the Public Land Mobile Network (PLMN) are grouped together into geographical areas. Each area is assigned a Location Area Identity (LAI), a location area may typically contain 30 cells.
-
-Each VLR controls several LAIs and as a subscriber moves from one LAI to another, the LAI is updated in the VLR. As the subscriber moves from one VLR to another, the VLR address is updated at the HLR.
-
-Temporary Mobile Subscriber Identity (TMSI) is in VLR
-
-The VLR controls the allocation of new Temporary Mobile Subscriber Identity (TMSI) numbers and notifies them to the HLR. The TMSI will be updated frequently, this makes it very difficult for the call to be traced and therefore provides a high degree of security for the subscriber.
-
-The TMSI may be updated in any of the following situations:
-
-    Call setup.
-    On entry to a new LAI.
-    On entry to a new VLR.
-
-Mobile Subscriber Roaming Number
-
-As a subscriber may wish to operate outside its “home” system at some time, the VLR can also allocate a Mobile Station Roaming Number (MSRN). This number is assigned from a list of numbers held at the VLR (MSC). The MSRN is then used to route the call to the MSC which controls the base station in the MSs Current location.
-
-The database in the VLR can be accessed by the IMSI, the TMSI or the MSRN. Typically there will be one VLR per MSC. thats true behind vlr and hlr in telecom
-
-Before discussing the SS7 module, there are some terminologies that must be known;
-Terminology
-
-GLOBAL TITLE (GT): Each node in the core of the operator (MSC,VLR,..etc) has its own address (i.e public IP) in the format of an international number ,example: +441234567890. This is the address used for routing traffic to and from  the nodes and in between the MOBILE NETWORK OPERATORS (MNO)
-
-VISITOR LOCATION REGISTER (VLR)
-
-POINT CODE (PC): Communication in SS7 network is done on a hop by hop basis in order to reach the final destination (GT). The PC is a 4-5 digits code that determines the next peer hop that the packets should go through (STP SIGNAL TRANSFER POINT) in order to reach their destination. When you get an SS7 access your SS7 provider is your peer, and the peer PC should be set to their (POINT CODE).
-
-INTERNATIONAL MOBILE SUBSCRIBER IDENTITY (IMSI): Is the most important target parameter. It is the subscriber ID that is used in all operations within the home operator or for roaming operations between operators. This is the first subscriber info that should be gathered as all critical and important attacks (i.e interception, fraud) is done with the IMSI.
-
-Mobile Station International Subscriber Directory Number (MSISDN): The phone number
-
-International Mobile Equipment Identity (IMEI): is a unique number for each mobile device. The IMEI number is used by a GSM network to identify valid devices and therefore can be used for stopping a stolen phone from accessing that network. For example, if a mobile phone is stolen, the owner can call their network provider and instruct them to blacklist the phone using its IMEI number.The importance of this info is that some extension of IMEI (IMEISV) provides the software version as well of the handset, allowing to initiated a more targeted client side attack
-
+Point Code 
+A number that uniquely identifies a node in an SS7 network. Used to direct messages to the appropriate destination. Each switch, Service Control Point (SCP), Signal Transfer Point (STP), and IP (Intelligent Peripheral) has a unique 
+point codein the SS7 network.
+ 
+Service Control Points (SCP) 
+Service Control Points contain centralized network databases for providing enhanced services. The SCP accepts queries from the Service Switching Point (SSP) and returns the requested information to the requester.
+ 
+Service Switching Points (SSP) 
+Service Switching Points are telephone switches interconnected by SS7 links. SSPs perform call processing on calls that originate, tandem, or terminate at that site. SSPs generate SS7 messages to transfer call-related information to other SSPs or to query an SCP for routing instructions.
+ 
+Signal Transfer Points (STP) 
+Signal Transfer Points are switches that relay messages between network switches and databases. Their main function is to route SS7 messages to the correct outgoing signaling link, based on SS7 message address fields.
+ 
+Signaling Connection Control Part (SCCP)
+ 
+Provides address resolution services, such as global title, for locating services within the network. SCCP supports 
+both connection less and connection-oriented operation.
+ 
+Signaling Data Links 
+Used to connect SS7 signaling points. In most countries, these links are 56 Kbps or 64 Kbps data facilities.
+ 
+Signaling Gateway 
+A telephone company switch transmits SS7 signals to a signaling gateway. The gateway, in turn, converts the signals
+into SIGTRAN packets for transmission over IP to either the next signaling gateway or, if the packet destination is not another PSTN, to a softswitch.
+ 
+Signaling System 7 (SS7) 
+Signaling System7 (SS7) is an architecture for performing out-of-band signaling in support of the call-establishment, billing, routing, and information-exchange functions of the public switched telephone network (PSTN).
+ 
+Telephone User Part (TUP) 
+The predecessor to ISUP. Now used primarily in China. In France, a national variant called SSUTR2 is still in co
+mmon use.
+ 
+Transaction Capabilities Application Part (TCAP) 
+ 
+Used for transporting transaction-oriented data across the SS7 network. TCAP implements standard Remote Operation 
+Service Element (ROSE) services for applications such as GSM-MAP and IS-41. These "applications" provide IN 
+services such as Home Location Register (HLR) or Short Message Service (SMS).
+ 
+Visitors' Location Register (VLR) 
+A local database maintained by the cellular provider to track users who are roaming in the provider's home territory

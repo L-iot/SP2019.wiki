@@ -20,6 +20,10 @@ A telephone network architecture that separates service logic from switching equ
 **M2PA**
 
 Allows communication between SS7 systems over IP rather than T-1 or E-1 TDMlinks. An M2PA link may be used in place of an MTP2 link, removing the need for dedicated and expensive SS7 hardware.
+
+**SIGTRAN** 
+
+is the name, derived from signaling transport, of the former Internet Task Force (I) working group that produced specifications for a family of protocols that provide reliable datagram service and user layer adaptations for Signaling System and ISDN communications protocols.
  
 **M3UA**
 
@@ -33,7 +37,7 @@ SS7 protocol stack (MTP1-MTP3).
 Mobile Application Part (MAP) 
 SS7 standards that address the registration of roamers and the inter system hand-off procedure in wireless mobile telephony.
  
-****Mobile Switching Center (MSC)**
+**Mobile Switching Center (MSC)**
 
 A mobile switching center is responsible for connecting calls together by switching the digital voice data packets 
 from one network path to another — a process usually called 'call routing'. MSCs also provide additional information 

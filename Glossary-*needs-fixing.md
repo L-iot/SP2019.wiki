@@ -11,12 +11,14 @@ The functional part of the Signaling System No. 7 (SS7) protocol, (i.e., the par
 tween networks).
  
 **Intelligent Network (IN) **
+
 A telephone network architecture that separates service logic from switching equipment, allowing new services to be
  added without redesigning switches to support those new services. 
 
  
 
 **M2PA **
+
 Allows communication between SS7 systems over IP rather than T-1 or E-1 TDMlinks. An M2PA link may be used in place of an MTP2 link, removing the need for dedicated and expensive SS7 hardware.
  
 **M3UA **
